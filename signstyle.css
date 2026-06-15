@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+    --primary-gold: #d4a35d;
+    --light-gold: #ffe3b3;
+    --dark-gold: #a37432;
+    --deep-cocoa: #161210;
+    --rich-cocoa: #271f1b;
+    --accent-brown: #4a3429;
+    --warm-white: #FAF5EF;
+    --input-bg: rgba(255, 255, 255, 0.03);
+    --input-border: rgba(212, 163, 93, 0.18);
+    --card-bg: rgba(28, 22, 19, 0.82);
+    --card-border: rgba(212, 163, 93, 0.15);
+    --error-color: #ff7676;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--deep-cocoa);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(94, 67, 52, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(212, 163, 93, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(43, 36, 33, 0.8) 0%, transparent 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--warm-white);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background subtle ambient animation */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 163, 93, 0.05) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+    animation: floatGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes floatGlow {
+    0% {
+        transform: translate(-2%, -2%) scale(1);
+    }
+    100% {
+        transform: translate(2%, 2%) scale(1.1);
+    }
+}
+
+dialog {
+    display: block; /* override default dialog state */
+    background: var(--card-bg); 
+    backdrop-filter: blur(25px) saturate(110%); 
+    -webkit-backdrop-filter: blur(25px) saturate(110%); 
+    padding: 45px 35px;
+    border-radius: 24px;
+    border: 1px solid var(--card-border);
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.4), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 40px rgba(212, 163, 93, 0.03); 
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    z-index: 10;
+    position: relative;
+    animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.brand-header {
+    margin-bottom: 30px;
+}
+
+.brand-logo {
+    display: inline-block;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 4px 10px rgba(212, 163, 93, 0.25));
+    animation: rotateLogo 20s linear infinite;
+}
+
+@keyframes rotateLogo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.brand-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--primary-gold);
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--light-gold) 0%, var(--primary-gold) 50%, var(--dark-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 0.88rem;
+    color: #a89f95;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #d1c7bd;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-sizing: border-box;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    font-size: 1.25rem;
+    color: rgba(212, 163, 93, 0.5);
+    transition: color 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary-gold);
+    box-shadow: 
+        0 0 0 3px rgba(212, 163, 93, 0.15),
+        0 0 20px rgba(212, 163, 93, 0.1);
+}
+
+.input-wrapper input:focus + .input-icon {
+    color: var(--primary-gold);
+}
+
+.input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 0.9rem;
+}
+
+.error {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.alert-danger {
+    background: rgba(255, 118, 118, 0.1);
+    border: 1px solid rgba(255, 118, 118, 0.2);
+    color: var(--error-color);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, var(--light-gold) 0%, var(--primary-gold) 60%, var(--dark-gold) 100%);
+    color: #161210;
+    padding: 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 12px;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 6px 20px rgba(212, 163, 93, 0.25);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 163, 93, 0.4);
+    filter: brightness(1.05);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: #a89f95;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+    width: 100%;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    border-color: rgba(212, 163, 93, 0.4);
+    color: var(--primary-gold);
+    background: rgba(212, 163, 93, 0.05);
+}
+
+.footer-text {
+    font-size: 0.88rem;
+    color: #a89f95;
+    margin-top: 25px;
+    margin-bottom: 5px;
+}
+
+.footer-text a {
+    color: var(--primary-gold);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-text a:hover {
+    color: var(--light-gold);
+    text-shadow: 0 0 8px rgba(229, 186, 115, 0.4);
+}
